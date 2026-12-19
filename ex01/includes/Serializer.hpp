@@ -15,7 +15,7 @@ class Serializer {
         {
             return reinterpret_cast<uintptr_t>(ptr);
         }
-        Data* deserializer(uintptr_t raw) 
+        Data* deserializer(uintptr_t raw)
         {
             return reinterpret_cast<Data*>(raw);
         }

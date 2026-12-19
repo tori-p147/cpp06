@@ -7,4 +7,4 @@ int main()
     identify(ptr);
     identify(*ptr);
     return (0);
-};
+}

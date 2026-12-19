@@ -22,7 +22,7 @@ Base	*generate(void)
 		return (new B());
 	else if (num % 1 == 0)
 		return (new C());
-	return (nullptr);
+	return (NULL);
 }
 
 void	identify(Base *p)
@@ -53,30 +53,31 @@ void	identify(Base *p)
 	std::cout << "Type is undefined" << std::endl;
 	return ;
 }
+
 void	identify(Base &p)
 {
     std::cout << "-----" << std::endl;
     std::cout << "Identifying object by reference..." << std::endl;
 	try
 	{
-		A &a = dynamic_cast<A &>(p);
+		(void)dynamic_cast<A &>(p);
 		std::cout << "Type of object is A" << std::endl;
 	}
-	catch (const std::bad_cast &e)
+	catch (const std::exception&)
 	{
 		try
 		{
-			B &b = dynamic_cast<B &>(p);
+			(void)dynamic_cast<B &>(p);
 			std::cout << "Type of object is B" << std::endl;
 		}
-		catch (const std::bad_cast &e)
+		catch (const std::exception&)
 		{
 			try
 			{
-				C &c = dynamic_cast<C &>(p);
+				(void)dynamic_cast<C &>(p);
 				std::cout << "Type of object is C" << std::endl;
 			}
-			catch (const std::bad_cast &e)
+			catch (const std::exception&)
 			{
 				std::cout << "Type is undefined" << std::endl;
 			}
