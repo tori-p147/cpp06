@@ -15,7 +15,6 @@ public:
 	ScalarConverter();
 	~ScalarConverter();
 	static void convert(std::string src);
-
 };
 
 #endif

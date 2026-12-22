@@ -8,14 +8,14 @@
 
 class Serializer {
 
+    private:
+        Serializer() {}
     public:
-        Serializer();
-        ~Serializer();
         static uintptr_t serialize(Data* ptr)
         {
             return reinterpret_cast<uintptr_t>(ptr);
         }
-        Data* deserializer(uintptr_t raw)
+        static Data* deserializer(uintptr_t raw)
         {
             return reinterpret_cast<Data*>(raw);
         }

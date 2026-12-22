@@ -11,11 +11,11 @@ Base	*generate(void)
 {
 	int	num;
 
-    std::cout << "Generating random number..." << std::endl;
+	std::cout << "Generating random number..." << std::endl;
 	std::srand(std::time(NULL));
 	num = std::rand();
 	std::cout << "Generated random number is " << num << std::endl;
-    std::cout << "-----" << std::endl;
+	std::cout << "-----" << std::endl;
 	if (num % 2 == 0)
 		return (new A());
 	else if (num % 5 == 0)
@@ -31,7 +31,7 @@ void	identify(Base *p)
 	B	*b;
 	C	*c;
 
-    std::cout << "Identifying object by pointer..." << std::endl;
+	std::cout << "Identifying object by pointer..." << std::endl;
 	a = dynamic_cast<A *>(p);
 	if (a)
 	{
@@ -56,31 +56,35 @@ void	identify(Base *p)
 
 void	identify(Base &p)
 {
-    std::cout << "-----" << std::endl;
-    std::cout << "Identifying object by reference..." << std::endl;
+	std::cout << "-----" << std::endl;
+	std::cout << "Identifying object by reference..." << std::endl;
 	try
 	{
 		(void)dynamic_cast<A &>(p);
 		std::cout << "Type of object is A" << std::endl;
+		return ;
 	}
-	catch (const std::exception&)
+	catch (...)
 	{
-		try
-		{
-			(void)dynamic_cast<B &>(p);
-			std::cout << "Type of object is B" << std::endl;
-		}
-		catch (const std::exception&)
-		{
-			try
-			{
-				(void)dynamic_cast<C &>(p);
-				std::cout << "Type of object is C" << std::endl;
-			}
-			catch (const std::exception&)
-			{
-				std::cout << "Type is undefined" << std::endl;
-			}
-		}
+	}
+	
+	try
+	{
+		(void)dynamic_cast<B &>(p);
+		std::cout << "Type of object is B" << std::endl;
+		return;
+	}
+	catch (...)
+	{
+	}
+
+	try
+	{
+		(void)dynamic_cast<C &>(p);
+		std::cout << "Type of object is C" << std::endl;
+		return;
+	} catch (const std::exception &)
+	{
+		std::cout << "Type is undefined" << std::endl;
 	}
 }

@@ -9,8 +9,7 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -pedantic
 RM = rm -rf
 INCLUDES = -I$(INC_DIR)
 
-SRC_FILES = main.cpp \
-		Serializer.cpp
+SRC_FILES = main.cpp
 		
 SOURCES = $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 
